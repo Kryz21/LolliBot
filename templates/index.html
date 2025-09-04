@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LolliBot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fredoka One', cursive;
+      background-color: #50207A;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 8em;
+      color: #FF48B9;
+      letter-spacing: 3px;
+      text-shadow: 2px 3px #12CE6A;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 2em;
+      color: #12CE6A;
+      margin-bottom: 45px;
+    }
+
+    p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 1.2em;
+      color: #ffe9f7;
+      font-size: 1.5em;
+    }
+
+   .button-wrapper {
+      margin-top: 40px;
+      margin-bottom: 5px; 
+    }
+
+    .try-btn {
+      background-color: #12CE6A;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 40px;
+      font-size: 1.2em;
+      color: #50207A;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+      box-shadow: 0 6px 0 #0fa956;
+    }
+
+    .try-btn:hover {
+      background-color: #FF48B9;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .gummy-icon {
+      position: absolute;
+      width: 250px;
+      top: 50px;
+      left: 50px;
+      animation: float 4s ease-in-out infinite;
+      transform: rotate(45deg); /* Rotated towards text */
+}
+
+  .lollipop-icon {
+    position: absolute;
+    width: 300px;
+    bottom: 70px;
+    right: 70px;
+    animation: float 5s ease-in-out infinite;
+    transform: rotate(-45deg); /* Rotated towards text */
+}
+
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      color: #d4c2f2;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Optional decorative images -->
+  <img src="{{ url_for('static', filename='images/asdaasdasd.jpg') }}" class="gummy-icon" alt="Gummy Bear">
+ <img src="{{ url_for('static', filename='images/download.png') }}" class="lollipop-icon" alt="Lollipop">
+
+
+  <div class="container">
+    <h1>LolliBot</h1>
+    <h3>Your Fast, Friendly AI Buddy</h3>
+    <p>
+      LolliBot is your light and lightning-fast chatbot, pouncing on questions with answers in seconds. Whether you're solving problems, having fun, or exploring ideas, LolliBot's got your back.
+    </p>
+    <p>
+      Quick, reliable, and always ready to leap into action — it’s the bot you didn’t know you needed!
+    </p>
+
+    <div class="button-wrapper">
+<button class="try-btn" onclick="window.location.href='C:/Users/tanis/Desktop/LolliBot/templates/chat.html'">Try LolliBot</button>
+</div>
+
+<div class="footer" style="text-align: center;">🍬 Sweetly powered by Lollipops • Built by Tanish Singh Bisht 🍬</div>
+
+</body>
+</html>

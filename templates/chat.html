@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LolliBot Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fredoka One', cursive;
+      background-color: #1b0f2b;
+      color: #ffe9f7;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      text-align: center;
+      padding: 30px 20px 10px;
+    }
+
+    .chat-header h1 {
+      color: #FF48B9;
+      font-size: 3.5em;
+      text-shadow: 2px 3px #12CE6A;
+    }
+
+    .chatbox {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background-color: #2e1c49;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      max-width: 60%;
+      margin: 10px;
+      padding: 15px 20px;
+      border-radius: 20px;
+      font-size: 1.2em;
+    }
+
+    .user {
+      background-color: #FF48B9;
+      align-self: flex-end;
+      color: white;
+    }
+
+    .bot {
+      background-color: #12CE6A;
+      align-self: flex-start;
+      color: #1b0f2b;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 20px;
+      background-color: #1b0f2b;
+      border-top: 2px solid #50207A;
+    }
+
+    .chat-input input {
+      flex-grow: 1;
+      padding: 15px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 50px;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      padding: 15px 25px;
+      background-color: #12CE6A;
+      color: #50207A;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .chat-input button:hover {
+      background-color: #FF48B9;
+      color: white;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #d4c2f2;
+      padding: 10px 0;
+      background-color: #1b0f2b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-header">
+    <h1>LolliBot</h1>
+    <p>Your AI Buddy is ready to chat 🍭</p>
+  </div>
+
+  <div class="chatbox" id="chatbox">
+    <!-- Chat messages will appear here -->
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="footer">
+    🍬 Sweetly powered by smart tech • Built for speed 🍬
+  </div>
+
+  <script>
+  async function sendMessage() {
+    const input = document.getElementById('userInput');
+    const message = input.value.trim();
+    if (message === '') return;
+
+    addMessage(message, 'user');
+    input.value = '';
+
+    const loadingMessage = addMessage("Thinking... 🍭", 'bot');
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+      loadingMessage.remove();
+
+      if (data.reply) {
+        addMessage(data.reply, 'bot');
+      } else {
+        addMessage("Oops! No reply received. Try again later.", 'bot');
+      }
+    } catch (error) {
+      loadingMessage.remove();
+      addMessage("Error contacting server: " + error.message, 'bot');
+    }
+  }
+
+  function addMessage(text, sender) {
+    const chatbox = document.getElementById('chatbox');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `message ${sender}`;
+    msgDiv.textContent = text;
+    chatbox.appendChild(msgDiv);
+    chatbox.scrollTop = chatbox.scrollHeight;
+    return msgDiv;
+  }
+</script>
+
+
+</body>
+</html>
